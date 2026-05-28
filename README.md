@@ -67,10 +67,6 @@ newman run postman/collection.json -e postman/environment.json --reporters cli,h
 
 ---
 
-## Project Structure
-
----
-
 ## About This Project
 
 - Built by: Gaurav
