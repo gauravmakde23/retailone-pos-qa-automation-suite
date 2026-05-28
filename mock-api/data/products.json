@@ -1,0 +1,7 @@
+[
+  { "productCode": "PRD001", "name": "Whole Milk 2L", "category": "DAIRY", "status": "ACTIVE", "barcode": "5000000001" },
+  { "productCode": "PRD002", "name": "Brown Bread 800g", "category": "BAKERY", "status": "ACTIVE", "barcode": "5000000002" },
+  { "productCode": "PRD003", "name": "Cheddar Cheese 400g", "category": "DAIRY", "status": "INACTIVE", "barcode": "5000000003" },
+  { "productCode": "PRD004", "name": "Orange Juice 1L", "category": "BEVERAGES", "status": "STOP_SALE", "barcode": "5000000004" },
+  { "productCode": "PRD005", "name": "Chicken Breast 500g", "category": "MEAT", "status": "ACTIVE", "barcode": "5000000005" }
+]

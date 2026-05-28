@@ -1,0 +1,22 @@
+{
+  "id": "1145a237-3674-4ed2-b422-e5fc72e22057",
+  "name": "RetailOne Local",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "color": null,
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-05-26T18:53:14.774Z",
+  "_postman_exported_using": "Postman/12.11.6"
+}

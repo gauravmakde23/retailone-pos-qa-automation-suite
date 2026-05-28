@@ -1,0 +1,7 @@
+node_modules/
+reports/api-test-report.html
+.env
+*.log
+.DS_Store
+playwright-report/
+test-results/

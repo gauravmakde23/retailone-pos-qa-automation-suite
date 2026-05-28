@@ -1,0 +1,9 @@
+{
+  "name": "retailone-pos-qa-automation-suite",
+  "version": "1.0.0",
+  "description": "RetailOne POS QA Automation Suite - Synthetic demo project",
+  "scripts": {
+    "start:api": "cd mock-api && node server.js",
+    "test:api": "newman run postman/collection.json -e postman/environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/api-test-report.html"
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "info": {
+    "_postman_id": "a766b95e-c1eb-480c-8f5b-30346a5b0104",
+    "name": "RetailOne POS API Tests",
+    "description": "Automated API test suite for the RetailOne POS Modernization project.  \nTests cover authentication, products, pricing, sales, returns, payments, reconciliation, alerts, and ingestion. All data is synthetic.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34971713"
+  },
+  "item": [
+    {
+      "name": "GET / Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"API is running\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.status).to.include(\"running\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /auth/login - Valid Cashier",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Token is returned\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.token).to.exist;\r",
+              "    pm.expect(body.token).to.be.a('string');\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Role is CASHIER\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.role).to.eql(\"CASHIER\");\r",
+              "});\r",
+              "\r",
+              "// Save token for use in other requests\r",
+              "pm.environment.set(\"authToken\", pm.response.json().token);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"cashier01\",\r\n  \"password\": \"Cash@123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /auth/login - Invalid Credentials",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 401 Unauthorized\", () => {\r",
+              "    pm.response.to.have.status(401);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Error message returned\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.error).to.exist;\r",
+              "    pm.expect(body.error).to.include(\"Invalid\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"cashier01\",\r\n  \"password\": \"wrongpassword\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /products - All Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response has products array\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.products).to.be.an('array');\r",
+              "    pm.expect(body.products.length).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Product has required fields\", () => {\r",
+              "    const first = pm.response.json().products[0];\r",
+              "    pm.expect(first).to.have.property('productCode');\r",
+              "    pm.expect(first).to.have.property('name');\r",
+              "    pm.expect(first).to.have.property('status');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /products - Add Valid Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 201 Created\", () => {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Product is created with correct data\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.productCode).to.eql(\"PRD099\");\r",
+              "    pm.expect(body.status).to.eql(\"ACTIVE\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productCode\": \"PRD099\",\r\n  \"name\": \"Test Biscuits 200g\",\r\n  \"category\": \"SNACKS\",\r\n  \"status\": \"ACTIVE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /products - Missing Mandatory Fields",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 400 Bad Request\", () => {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Error mentions missing fields\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.error).to.include(\"Missing mandatory fields\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productCode\": \"PRD100\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /prices - Product Does Not Exist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 404 Not Found\", () => {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Error states product not found\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.error).to.include(\"Product not found\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productCode\": \"PRD999\",\r\n  \"priceType\": \"BASE\",\r\n  \"amount\": 2.99,\r\n  \"effectiveDate\": \"2024-02-01\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prices",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prices"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /pos/sale - Valid Sale Transaction",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 201 Created\", () => {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Transaction ID is returned\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.transactionId).to.exist;\r",
+              "    pm.expect(body.transactionId).to.include(\"TXN-\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Transaction status is SUCCESS\", () => {\r",
+              "    pm.expect(pm.response.json().status).to.eql(\"SUCCESS\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Total is calculated correctly\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(parseFloat(body.total)).to.eql(5.03);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"cashierId\": \"U001\",\r\n  \"storeId\": \"ST001\",\r\n  \"items\": [\r\n    { \"productCode\": \"PRD001\", \"price\": 1.89, \"quantity\": 2 },\r\n    { \"productCode\": \"PRD002\", \"price\": 1.25, \"quantity\": 1 }\r\n  ],\r\n  \"paymentMode\": \"CARD\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/pos/sale",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pos",
+            "sale"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /pos/return - Return With Reason",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Return ID is generated\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.returnId).to.include(\"RTN-\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Refund status is initiated\", () => {\r",
+              "    pm.expect(pm.response.json().status).to.eql(\"REFUND_INITIATED\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"originalTransactionId\": \"TXN-12345\",\r\n  \"reason\": \"DAMAGED_PRODUCT\",\r\n  \"refundMode\": \"ORIGINAL\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/pos/return",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pos",
+            "return"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /alerts - Alert List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Alerts array is returned\", () => {\r",
+              "    const body = pm.response.json();\r",
+              "    pm.expect(body.alerts).to.be.an('array');\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each alert has required fields\", () => {\r",
+              "    pm.response.json().alerts.forEach(alert => {\r",
+              "        pm.expect(alert).to.have.property('alertId');\r",
+              "        pm.expect(alert).to.have.property('type');\r",
+              "        pm.expect(alert).to.have.property('severity');\r",
+              "    });\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/alerts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "alerts"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

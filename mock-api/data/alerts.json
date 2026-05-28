@@ -1,0 +1,5 @@
+[
+  { "alertId": "ALT001", "type": "FAILED_INGESTION", "message": "Payload PAY-20240101 failed after 3 retries", "severity": "HIGH", "timestamp": "2024-01-15T08:23:00Z" },
+  { "alertId": "ALT002", "type": "RETRY_THRESHOLD", "message": "Batch BATCH-20240102 has exceeded retry limit", "severity": "CRITICAL", "timestamp": "2024-01-15T09:10:00Z" },
+  { "alertId": "ALT003", "type": "PAYMENT_MISMATCH", "message": "Transaction TXN-98765 reconciliation status UNMATCHED", "severity": "HIGH", "timestamp": "2024-01-15T10:45:00Z" }
+]

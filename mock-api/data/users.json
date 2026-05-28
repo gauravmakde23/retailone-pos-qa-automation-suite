@@ -1,0 +1,7 @@
+[
+  { "id": "U001", "username": "cashier01", "password": "Cash@123", "role": "CASHIER", "storeId": "ST001" },
+  { "id": "U002", "username": "manager01", "password": "Mgr@123", "role": "STORE_MANAGER", "storeId": "ST001" },
+  { "id": "U003", "username": "cashoffice01", "password": "CO@123", "role": "CASH_OFFICE_USER", "storeId": "ST001" },
+  { "id": "U004", "username": "headoffice01", "password": "HO@123", "role": "HEAD_OFFICE_USER", "storeId": "ALL" },
+  { "id": "U005", "username": "nonpos01", "password": "NP@123", "role": "NON_POS_EMPLOYEE", "storeId": "NONE" }
+]
