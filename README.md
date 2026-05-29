@@ -1,3 +1,6 @@
+![API Tests](https://github.com/gauravmakde23/retailone-pos-qa-automation-suite/actions/workflows/api-tests.yml/badge.svg)
+![UI Tests](https://github.com/gauravmakde23/retailone-pos-qa-automation-suite/actions/workflows/playwright.yml/badge.svg)
+
 # RetailOne POS QA Automation Suite
 
 > A fictional enterprise retail POS modernization QA automation portfolio project.

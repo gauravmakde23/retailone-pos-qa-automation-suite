@@ -5,3 +5,9 @@ reports/api-test-report.html
 .DS_Store
 playwright-report/
 test-results/
+
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

@@ -1,0 +1,59 @@
+# playwright.yml
+# GitHub Actions workflow for RetailOne POS UI Tests
+# Runs Playwright tests on every push
+
+name: UI Tests - Playwright
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Check out the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Step 3: Install root dependencies
+      - name: Install root dependencies
+        run: npm install
+
+      # Step 4: Install Playwright browsers
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      # Step 5: Install mock API dependencies
+      - name: Install mock API dependencies
+        run: |
+          cd mock-api
+          npm install
+
+      # Step 6: Start mock API server in background
+      - name: Start mock API server
+        run: |
+          cd mock-api
+          node server.js &
+          sleep 3
+
+      # Step 7: Run Playwright tests
+      - name: Run UI tests
+        run: npx playwright test
+
+      # Step 8: Upload Playwright HTML report
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: reports/playwright-report/
