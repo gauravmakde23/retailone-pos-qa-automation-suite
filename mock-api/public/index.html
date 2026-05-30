@@ -1,214 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>RetailOne POS - Demo UI</title>
   <style>
-    *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-    body{background:#f5f5f5;padding:40px 20px}
-    .container{background:white;padding:32px;border-radius:8px;width:100%;max-width:520px;margin:0 auto;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
-    h1{font-size:22px;color:#1a1a2e;margin-bottom:6px}
-    .subtitle{font-size:13px;color:#666;margin-bottom:24px}
-    .section{margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid #eee}
-    .section:last-child{border-bottom:none;margin-bottom:0}
-    h2{font-size:15px;font-weight:600;color:#333;margin-bottom:16px}
-    .form-group{margin-bottom:14px}
-    label{display:block;font-size:13px;font-weight:500;color:#333;margin-bottom:5px}
-    input,select{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px}
-    input:focus,select:focus{outline:none;border-color:#534AB7}
-    button{width:100%;padding:11px;background:#534AB7;color:white;border:none;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;margin-top:6px}
-    button:hover{background:#3C3489}
-    .message{margin-top:14px;padding:12px;border-radius:6px;font-size:13px;display:none;line-height:1.6}
-    .success{background:#E1F5EE;color:#085041;display:block}
-    .error{background:#FBEAF0;color:#72243E;display:block}
-    .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;background:#EEEDFE;color:#3C3489;margin-right:4px;margin-top:6px}
-    .badge.active{background:#E1F5EE;color:#085041}
-    .badge.inactive{background:#f5f5f5;color:#666}
-    .badge.stop{background:#FBEAF0;color:#72243E}
-    nav{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
-    nav button{width:auto;padding:7px 16px;font-size:12px;background:#f0f0f0;color:#333;margin:0}
-    nav button.active-nav{background:#534AB7;color:white}
-    .screen{display:none}
-    .screen.active{display:block}
-    .receipt{background:#f9f9f9;border:1px dashed #ccc;border-radius:6px;padding:16px;font-size:12px;font-family:monospace;line-height:2}
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f6f8fa;
+      color: #222;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    nav {
+      margin-bottom: 20px;
+    }
+
+    nav button {
+      margin-right: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    section {
+      display: none;
+      margin-top: 20px;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    input, select, button {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      width: 300px;
+    }
+
+    .message {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #eef6ff;
+      white-space: pre-line;
+    }
+
+    .error {
+      background: #ffecec;
+      color: #b00020;
+    }
+
+    .success {
+      background: #e9f9ee;
+      color: #137333;
+    }
   </style>
 </head>
 <body>
-<div class="container">
-  <h1>RetailOne POS</h1>
-  <p class="subtitle">Demo portal — synthetic data only</p>
+  <div class="container">
+    <h1>RetailOne POS</h1>
+    <p>Demo portal — synthetic data only. No real company or production data is used.</p>
 
-  <nav>
-    <button class="active-nav" onclick="showScreen('login-screen', this)">Login</button>
-    <button onclick="showScreen('product-screen', this)">Product Search</button>
-    <button onclick="showScreen('sale-screen', this)">New Sale</button>
-  </nav>
+    <nav>
+      <button onclick="showSection('login-section')">Login</button>
+      <button onclick="showSection('product-section')">Product Search</button>
+      <button onclick="showSection('sale-section')">New Sale</button>
+    </nav>
 
-  <!-- LOGIN SCREEN -->
-  <div id="login-screen" class="screen active">
-    <h2>Cashier Login</h2>
-    <div class="form-group">
+    <section id="login-section" class="active">
+      <h2>Cashier Login</h2>
+
       <label for="username">Username</label>
-      <input type="text" id="username" placeholder="Enter username" />
-    </div>
-    <div class="form-group">
+      <input id="username" type="text" placeholder="Enter username" />
+
       <label for="password">Password</label>
-      <input type="password" id="password" placeholder="Enter password" />
-    </div>
-    <button id="login-btn" onclick="handleLogin()">Login</button>
-    <div id="success-msg" class="message"></div>
-    <div id="error-msg" class="message"></div>
-  </div>
+      <input id="password" type="password" placeholder="Enter password" />
 
-  <!-- PRODUCT SEARCH SCREEN -->
-  <div id="product-screen" class="screen">
-    <h2>Product Search</h2>
-    <div class="form-group">
+      <button id="login-btn" onclick="login()">Login</button>
+
+      <div id="success-msg" class="message success" style="display:none;"></div>
+      <div id="error-msg" class="message error" style="display:none;"></div>
+    </section>
+
+    <section id="product-section">
+      <h2>Product Search</h2>
+
       <label for="product-code">Product Code or Barcode</label>
-      <input type="text" id="product-code" placeholder="e.g. PRD001 or 5000000001" />
-    </div>
-    <button id="search-btn" onclick="handleProductSearch()">Search Product</button>
-    <div id="product-result" class="message"></div>
-  </div>
+      <input id="product-code" type="text" placeholder="Example: PRD001 or 5000000002" />
 
-  <!-- NEW SALE SCREEN -->
-  <div id="sale-screen" class="screen">
-    <h2>New Sale Transaction</h2>
-    <div class="form-group">
+      <button id="search-btn" onclick="searchProduct()">Search Product</button>
+
+      <div id="product-result" class="message" style="display:none;"></div>
+    </section>
+
+    <section id="sale-section">
+      <h2>New Sale Transaction</h2>
+
       <label for="cashier-id">Cashier ID</label>
-      <input type="text" id="cashier-id" value="U001" />
-    </div>
-    <div class="form-group">
+      <input id="cashier-id" type="text" placeholder="Example: U001" />
+
       <label for="store-id">Store ID</label>
-      <input type="text" id="store-id" value="ST001" />
-    </div>
-    <div class="form-group">
+      <input id="store-id" type="text" placeholder="Example: ST001" />
+
       <label for="payment-mode">Payment Mode</label>
       <select id="payment-mode">
         <option value="CARD">Card</option>
         <option value="CASH">Cash</option>
         <option value="GIFT_CARD">Gift Card</option>
       </select>
-    </div>
-    <button id="sale-btn" onclick="handleSale()">Complete Sale</button>
-    <div id="sale-result" class="message"></div>
+
+      <button id="sale-btn" onclick="completeSale()">Complete Sale</button>
+
+      <div id="sale-result" class="message" style="display:none;"></div>
+    </section>
   </div>
-</div>
 
-<script>
-  function showScreen(id, btn) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active-nav'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active-nav');
-  }
-
-  async function handleLogin() {
-    const username = document.getElementById('username').value.trim();
-    const password = document.getElementById('password').value.trim();
-    const successEl = document.getElementById('success-msg');
-    const errorEl = document.getElementById('error-msg');
-    successEl.className = 'message';
-    errorEl.className = 'message';
-    if (!username || !password) {
-      errorEl.textContent = 'Please enter both username and password.';
-      errorEl.className = 'message error'; return;
-    }
-    try {
-      const res = await fetch('/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('section').forEach(section => {
+        section.classList.remove('active');
       });
-      const data = await res.json();
-      if (res.ok) {
-        successEl.innerHTML = `Login successful! Welcome <strong>${username}</strong><br><span class="badge">${data.role}</span>`;
-        successEl.className = 'message success';
-      } else {
-        errorEl.textContent = data.error || 'Login failed.';
-        errorEl.className = 'message error';
-      }
-    } catch {
-      errorEl.textContent = 'Cannot connect to server.';
-      errorEl.className = 'message error';
-    }
-  }
 
-  async function handleProductSearch() {
-    const code = document.getElementById('product-code').value.trim();
-    const resultEl = document.getElementById('product-result');
-    resultEl.className = 'message';
-    if (!code) {
-      resultEl.textContent = 'Please enter a product code or barcode.';
-      resultEl.className = 'message error'; return;
+      document.getElementById(sectionId).classList.add('active');
     }
-    try {
-      const res = await fetch('/products');
-      const data = await res.json();
-      const product = data.products.find(p =>
-        p.productCode === code || p.barcode === code
+
+    async function login() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const successMsg = document.getElementById('success-msg');
+      const errorMsg = document.getElementById('error-msg');
+
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+
+      if (!username || !password) {
+        errorMsg.innerText = 'Please enter both username and password';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      try {
+        const response = await fetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          errorMsg.innerText = data.error || 'Invalid credentials';
+          errorMsg.style.display = 'block';
+          return;
+        }
+
+        successMsg.innerText = `Login successful for ${username} with role ${data.role}`;
+        successMsg.style.display = 'block';
+      } catch (error) {
+        errorMsg.innerText = 'Login service unavailable';
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    async function searchProduct() {
+      const searchValue = document.getElementById('product-code').value.trim();
+      const productResult = document.getElementById('product-result');
+
+      productResult.style.display = 'none';
+
+      if (!searchValue) {
+        productResult.innerText = 'Please enter product code or barcode';
+        productResult.style.display = 'block';
+        return;
+      }
+
+      const response = await fetch('/products');
+      const data = await response.json();
+
+      const product = data.products.find(item =>
+        item.productCode === searchValue || item.barcode === searchValue
       );
-      if (product) {
-        const statusClass = product.status === 'ACTIVE' ? 'active' : product.status === 'INACTIVE' ? 'inactive' : 'stop';
-        resultEl.innerHTML = `
-          <strong>Product Found</strong><br>
-          Code: ${product.productCode}<br>
-          Name: ${product.name}<br>
-          Category: ${product.category}<br>
-          <span class="badge ${statusClass}">${product.status}</span>`;
-        resultEl.className = 'message success';
-      } else {
-        resultEl.textContent = 'Product not found. Please check the code or barcode.';
-        resultEl.className = 'message error';
-      }
-    } catch {
-      resultEl.textContent = 'Cannot connect to server.';
-      resultEl.className = 'message error';
-    }
-  }
 
-  async function handleSale() {
-    const cashierId = document.getElementById('cashier-id').value.trim();
-    const storeId = document.getElementById('store-id').value.trim();
-    const paymentMode = document.getElementById('payment-mode').value;
-    const resultEl = document.getElementById('sale-result');
-    resultEl.className = 'message';
-    try {
-      const res = await fetch('/pos/sale', {
+      if (!product) {
+        productResult.innerText = `Product not found for ${searchValue}`;
+        productResult.style.display = 'block';
+        return;
+      }
+
+      productResult.innerText =
+        `Product Found\n` +
+        `Code: ${product.productCode}\n` +
+        `Name: ${product.name}\n` +
+        `Category: ${product.category}\n` +
+        `Status: ${product.status}\n` +
+        `Barcode: ${product.barcode}`;
+
+      productResult.style.display = 'block';
+    }
+
+    async function completeSale() {
+      const cashierId = document.getElementById('cashier-id').value.trim();
+      const storeId = document.getElementById('store-id').value.trim();
+      const paymentMode = document.getElementById('payment-mode').value;
+      const saleResult = document.getElementById('sale-result');
+
+      saleResult.style.display = 'none';
+
+      if (!cashierId || !storeId || !paymentMode) {
+        saleResult.innerText = 'Missing mandatory fields';
+        saleResult.style.display = 'block';
+        return;
+      }
+
+      const response = await fetch('/pos/sale', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          cashierId, storeId, paymentMode,
+          cashierId,
+          storeId,
+          paymentMode,
           items: [
-            { productCode: 'PRD001', price: 1.89, quantity: 2 },
-            { productCode: 'PRD002', price: 1.25, quantity: 1 }
+            {
+              productCode: 'PRD001',
+              name: 'Whole Milk 2L',
+              price: 5.03,
+              quantity: 1
+            }
           ]
         })
       });
-      const data = await res.json();
-      if (res.ok) {
-        resultEl.innerHTML = `
-          <div class="receipt">
-          *** RetailOne POS Receipt ***\n
-          Transaction: ${data.transactionId}
-          Status: ${data.status}
-          Store: ${data.storeId}
-          Cashier: ${data.cashierId}
-          Payment: ${data.paymentMode}
-          Total: £${data.total}
-          Time: ${new Date(data.timestamp).toLocaleTimeString()}
-          \n*** Thank You ***
-          </div>`;
-        resultEl.className = 'message success';
-      } else {
-        resultEl.textContent = data.error || 'Sale failed.';
-        resultEl.className = 'message error';
-      }
-    } catch {
-      resultEl.textContent = 'Cannot connect to server.';
-      resultEl.className = 'message error';
+
+      const data = await response.json();
+
+      saleResult.innerText =
+        `RetailOne POS Receipt\n` +
+        `Transaction: ${data.transactionId}\n` +
+        `Status: ${data.status}\n` +
+        `Store: ${data.storeId}\n` +
+        `Cashier: ${data.cashierId}\n` +
+        `Payment Mode: ${data.paymentMode}\n` +
+        `Total: ${data.total}`;
+
+      saleResult.style.display = 'block';
     }
-  }
-</script>
+  </script>
 </body>
 </html>

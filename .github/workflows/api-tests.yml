@@ -1,7 +1,3 @@
-# api-tests.yml
-# GitHub Actions workflow for RetailOne POS API Tests
-# Runs Postman collection via Newman CLI on every push
-
 name: API Tests - Newman
 
 on:
@@ -15,36 +11,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Check out the repository code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Step 2: Set up Node.js
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # Step 3: Install mock API dependencies
+      - name: Install root dependencies
+        run: npm install
+
       - name: Install mock API dependencies
         run: |
           cd mock-api
           npm install
 
-      # Step 4: Start mock API server in background
-      - name: Start mock API server
-        run: |
-          cd mock-api
-          node server.js &
-          sleep 3
-
-      # Step 5: Install Newman and HTML reporter
-      - name: Install Newman
+      - name: Install Newman and HTML reporter
         run: |
           npm install -g newman
           npm install -g newman-reporter-htmlextra
 
-      # Step 6: Run Postman collection via Newman
+      - name: Start mock API server
+        run: |
+          cd mock-api
+          node server.js &
+          sleep 5
+
+      - name: Verify API health endpoint
+        run: curl --retry 10 --retry-delay 2 --retry-connrefused http://localhost:3000/health
+
+      - name: Verify UI page is not used as API health
+        run: |
+          curl http://localhost:3000/health | grep "RetailOne Mock API is running"
+
       - name: Run API tests
         run: |
           newman run postman/collection.json \
@@ -52,7 +52,6 @@ jobs:
             --reporters cli,htmlextra \
             --reporter-htmlextra-export reports/api-test-report.html
 
-      # Step 7: Upload HTML report as artifact
       - name: Upload API test report
         uses: actions/upload-artifact@v4
         if: always()

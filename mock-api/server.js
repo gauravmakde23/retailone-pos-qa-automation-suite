@@ -9,10 +9,11 @@ const PORT = 3000;
 
 app.use(express.json());
 
-// Serve demo UI first
+// IMPORTANT:
+// "/" is reserved for the UI.
+// "/health" is reserved for API health check.
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Health check for GitHub Actions
 app.get('/health', (req, res) => {
   res.json({
     status: 'RetailOne Mock API is running',
@@ -161,11 +162,9 @@ app.post('/payments', (req, res) => {
 
 // Reconciliation
 app.get('/reconciliation/:id', (req, res) => {
-  const statuses = ['MATCHED', 'UNMATCHED', 'PENDING', 'FAILED'];
-
   res.json({
     reconciliationId: req.params.id,
-    status: statuses[Math.floor(Math.random() * statuses.length)],
+    status: 'MATCHED',
     checkedAt: new Date().toISOString()
   });
 });
