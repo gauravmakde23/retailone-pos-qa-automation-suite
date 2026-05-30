@@ -5,15 +5,15 @@ const express = require('express');
 const app = express();
 app.use(express.json());
 
-// Serve the demo UI
-app.use(express.static('public'));
-
 const PORT = 3000;
 
 // ── Health check ──────────────────────────────────────────
 app.get('/', (req, res) => {
   res.json({ status: 'RetailOne Mock API is running', version: '1.0.0' });
 });
+
+// Serve the demo UI
+app.use(express.static('public'));
 
 // ── Auth ──────────────────────────────────────────────────
 app.post('/auth/login', (req, res) => {
