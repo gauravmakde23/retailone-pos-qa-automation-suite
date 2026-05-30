@@ -39,12 +39,13 @@ jobs:
           cd mock-api
           npm install
 
-      # Step 6: Start mock API server in background
+      # Step 6: Start mock API server and wait until ready
       - name: Start mock API server
         run: |
           cd mock-api
           node server.js &
-          sleep 3
+          sleep 5
+          curl --retry 5 --retry-delay 2 --retry-connrefused http://localhost:3000
 
       # Step 7: Run Playwright tests
       - name: Run UI tests

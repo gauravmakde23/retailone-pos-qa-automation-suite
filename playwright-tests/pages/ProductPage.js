@@ -21,7 +21,7 @@ class ProductPage {
   }
 
   async getResultText() {
-    await this.productResult.waitFor({ state: 'visible' });
+    await this.productResult.waitFor({ state: 'visible', timeout: 15000 });
     return await this.productResult.innerText();
   }
 }

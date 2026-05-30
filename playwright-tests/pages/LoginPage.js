@@ -26,15 +26,13 @@ class LoginPage {
     await this.loginButton.click();
   }
 
-  // Get success message text
   async getSuccessMessage() {
-    await this.successMsg.waitFor({ state: 'visible' });
+    await this.successMsg.waitFor({ state: 'visible', timeout: 15000 });
     return await this.successMsg.innerText();
   }
 
-  // Get error message text
   async getErrorMessage() {
-    await this.errorMsg.waitFor({ state: 'visible' });
+    await this.errorMsg.waitFor({ state: 'visible', timeout: 15000 });
     return await this.errorMsg.innerText();
   }
 }

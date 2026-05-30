@@ -24,8 +24,8 @@ class SalePage {
     await this.saleButton.click();
   }
 
-  async getResultText() {
-    await this.saleResult.waitFor({ state: 'visible' });
+ async getResultText() {
+    await this.saleResult.waitFor({ state: 'visible', timeout: 15000 });
     return await this.saleResult.innerText();
   }
 }

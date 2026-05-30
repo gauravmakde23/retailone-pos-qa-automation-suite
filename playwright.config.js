@@ -1,45 +1,31 @@
-// @ts-check
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
-  // Folder where our tests live
   testDir: './playwright-tests/tests',
-
-  // Run tests in parallel
   fullyParallel: false,
-
-  // Stop after first failure during CI
   forbidOnly: !!process.env.CI,
-
-  // No retries for now
   retries: 0,
-
-  // One worker at a time (easier for beginners)
   workers: 1,
 
-  // HTML report saved to reports folder
+  // Increase timeout to 60 seconds per test
+  timeout: 60000,
+
   reporter: [
     ['html', { outputFolder: 'reports/playwright-report', open: 'never' }],
     ['list']
   ],
 
   use: {
-    // Our mock API base URL
     baseURL: 'http://localhost:3000',
-
-    // Take screenshot when test fails
     screenshot: 'only-on-failure',
-
-    // Record trace on first retry
     trace: 'on-first-retry',
 
-    // Slow down actions so you can see what is happening
+    // Remove slowMo in CI — only use locally for demos
     launchOptions: {
-      slowMo: 500
+      slowMo: process.env.CI ? 0 : 300
     }
   },
 
-  // Test in Chrome only for now
   projects: [
     {
       name: 'chromium',
